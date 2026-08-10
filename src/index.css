@@ -1,0 +1,280 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--calcite-sans-family);
+  color: var(--calcite-color-text-1);
+  background: var(--calcite-color-background);
+}
+
+/* ---------- App header ---------- */
+.app-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 0.65rem 1.25rem;
+  flex-wrap: wrap;
+}
+
+.app-header__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.app-header__title h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.app-header__badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--calcite-color-brand);
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--calcite-color-brand);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.app-header__subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--calcite-color-text-2);
+  max-width: 56ch;
+  line-height: 1.4;
+}
+
+/* ---------- Map ---------- */
+.map-container {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+/* ---------- Panels shared spacing ---------- */
+calcite-shell-panel {
+  --calcite-shell-panel-width: 320px;
+}
+
+.controls-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.9rem;
+}
+
+.controls-section-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--calcite-color-text-2);
+  margin-top: 0.35rem;
+}
+
+/* ---------- Valve list ---------- */
+.valve-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.valve-list__item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--calcite-color-border-2);
+  border-radius: 4px;
+  background: var(--calcite-color-foreground-1);
+}
+
+.valve-list__label {
+  font-size: 0.76rem;
+  color: var(--calcite-color-text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.valve-state {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.valve-state--open {
+  color: var(--calcite-color-status-success);
+}
+
+.valve-state--closed {
+  color: var(--calcite-color-status-danger);
+}
+
+/* ---------- Impact stats ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  padding: 0.9rem;
+}
+
+.stat-card {
+  border: 1px solid var(--calcite-color-border-2);
+  background: var(--calcite-color-foreground-1);
+  border-radius: 4px;
+  padding: 0.6rem 0.7rem;
+}
+
+.stat-card__value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--calcite-color-text-1);
+  line-height: 1.1;
+}
+
+.stat-card__label {
+  font-size: 0.68rem;
+  color: var(--calcite-color-text-2);
+  margin-top: 0.2rem;
+}
+
+/* ---------- Legend ---------- */
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.legend-list__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  color: var(--calcite-color-text-1);
+}
+
+.legend-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-swatch--circle {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--calcite-color-border-white);
+}
+
+.legend-swatch--square {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid var(--calcite-color-border-white);
+}
+
+.legend-swatch--diamond {
+  width: 11px;
+  height: 11px;
+  transform: rotate(45deg);
+}
+
+.legend-swatch--triangle {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 10px solid;
+}
+
+/* ---------- Asset details panel ---------- */
+.asset-panel__empty {
+  padding: 1rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--calcite-color-text-2);
+  line-height: 1.4;
+}
+
+.asset-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.9rem;
+}
+
+.asset-panel__body h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.asset-panel__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.asset-panel__facts dt {
+  color: var(--calcite-color-text-2);
+}
+
+.asset-panel__facts dd {
+  margin: 0;
+  color: var(--calcite-color-text-1);
+  font-weight: 500;
+}
+
+.status-pill {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+}
+
+.status-pill--normal {
+  background: color-mix(in srgb, var(--calcite-color-status-success) 15%, transparent);
+  color: var(--calcite-color-status-success);
+}
+
+.status-pill--affected {
+  background: color-mix(in srgb, var(--calcite-color-status-danger) 15%, transparent);
+  color: var(--calcite-color-status-danger);
+}
+
+.status-pill--failure {
+  background: var(--calcite-color-status-danger);
+  color: var(--calcite-color-text-inverse);
+}
